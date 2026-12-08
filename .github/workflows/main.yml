@@ -1,0 +1,35 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Скачивание кода из репозитория
+      uses: actions/checkout@v4
+
+    - name: Установка Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Установка зависимостей
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Компиляция в EXE
+      run: |
+        pyinstaller --noconsole --onefile --name "MinecraftLauncher" launcher.py
+
+    - name: Загрузка готового EXE в артефакты
+      uses: actions/upload-artifact@v4
+      with:
+        name: MinecraftLauncher-Windows
+        path: dist/MinecraftLauncher.exe
+        
