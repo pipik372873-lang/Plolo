@@ -1,3 +1,28 @@
+name: Build McFLauncher EXE
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Скачивание кода из репозитория
+      uses: actions/checkout@v4
+
+    - name: Установка Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Установка зависимостей
+      run: |
+        python -m pip install --upgrade pip
+        pip install minecraft-launcher-lib pyinstaller
+
     - name: Компиляция в EXE
       run: |
         pyinstaller --noconsole --onefile --noconfirm --clean --name "McFLauncher" launcher.py
